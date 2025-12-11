@@ -1,0 +1,76 @@
+<div class="demo-translation">
+  <h1>Translation Demo</h1>
+
+  <p-card header="Language Switcher">
+    <div class="switcher-section">
+      <p>Current language: <strong>{{ currentLang }}</strong></p>
+      <app-language-switcher />
+    </div>
+  </p-card>
+
+  <p-card header="Common Translations">
+    <div class="translations-grid">
+      <div class="translation-item">
+        <span class="key">common.save:</span>
+        <span class="value">{{ 'common.save' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">common.cancel:</span>
+        <span class="value">{{ 'common.cancel' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">common.delete:</span>
+        <span class="value">{{ 'common.delete' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">common.edit:</span>
+        <span class="value">{{ 'common.edit' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">common.add:</span>
+        <span class="value">{{ 'common.add' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">common.search:</span>
+        <span class="value">{{ 'common.search' | translate }}</span>
+      </div>
+    </div>
+  </p-card>
+
+  <p-card header="Navigation Translations">
+    <div class="translations-grid">
+      <div class="translation-item">
+        <span class="key">nav.home:</span>
+        <span class="value">{{ 'nav.home' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">nav.settings:</span>
+        <span class="value">{{ 'nav.settings' | translate }}</span>
+      </div>
+    </div>
+  </p-card>
+
+  <p-card header="Message Translations">
+    <div class="translations-grid">
+      <div class="translation-item">
+        <span class="key">messages.success:</span>
+        <span class="value">{{ 'messages.success' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">messages.error:</span>
+        <span class="value">{{ 'messages.error' | translate }}</span>
+      </div>
+      <div class="translation-item">
+        <span class="key">messages.notFound:</span>
+        <span class="value">{{ 'messages.notFound' | translate }}</span>
+      </div>
+    </div>
+  </p-card>
+
+  <p-card header="Quick Switch Buttons">
+    <div class="button-group">
+      <p-button label="English" icon="pi pi-flag" (onClick)="switchLanguage('en')" [outlined]="currentLang !== 'en'" />
+      <p-button label="Thai" icon="pi pi-flag" (onClick)="switchLanguage('th')" [outlined]="currentLang !== 'th'" />
+    </div>
+  </p-card>
+</div>

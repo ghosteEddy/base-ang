@@ -1,0 +1,47 @@
+.demo-translation {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.demo-translation h1 {
+  margin-bottom: 1.5rem;
+}
+
+.demo-translation p-card {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.switcher-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.translations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.translation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.translation-item .key {
+  font-size: 0.875rem;
+  color: var(--p-text-muted-color);
+  font-family: monospace;
+}
+
+.translation-item .value {
+  font-weight: 500;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+}

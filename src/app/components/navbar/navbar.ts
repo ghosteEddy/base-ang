@@ -24,6 +24,11 @@ export class Navbar implements OnInit {
         routerLink: '/demo'
       },
       {
+        label: 'Translation',
+        icon: 'pi pi-language',
+        routerLink: '/demo-translation'
+      },
+      {
         label: 'Showcase',
         icon: 'pi pi-th-large',
         routerLink: '/showcase'
