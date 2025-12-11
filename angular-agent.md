@@ -46,6 +46,70 @@ Inventory feature:
 - Remove completed items from `TODO.md`
 - Re-verify functionality after integration
 
+## Project Configuration
+
+### Core Setup
+- **Angular Version:** 21.0.0
+- **Package Manager:** npm 10.9.2
+- **Build System:** `@angular/build:application`
+- **Test Runner:** Vitest 4.x with `@angular/build:unit-test`
+- **Target:** ES2022
+
+### Bootstrap
+The app uses standalone bootstrap (no NgModules):
+```typescript
+// src/main.ts
+bootstrapApplication(App, appConfig)
+```
+
+### App Providers (`src/app/app.config.ts`)
+```typescript
+providers: [
+  providePrimeNG({ theme: { preset: AuraBlue } }),
+  provideBrowserGlobalErrorListeners(),
+  provideRouter(routes)
+]
+```
+
+### TypeScript Configuration
+**Strict mode enabled with:**
+- `strict: true`
+- `noImplicitOverride: true`
+- `noPropertyAccessFromIndexSignature: true`
+- `noImplicitReturns: true`
+- `noFallthroughCasesInSwitch: true`
+- `isolatedModules: true`
+
+**Angular compiler options:**
+- `strictTemplates: true`
+- `strictInjectionParameters: true`
+- `strictInputAccessModifiers: true`
+
+### Path Aliases (tsconfig.json)
+```json
+{
+  "@app/*": ["src/app/*"],
+  "@components/*": ["src/app/components/*"],
+  "@services/*": ["src/app/services/*"],
+  "@features/*": ["src/app/features/*"]
+}
+```
+
+### Build Budgets
+| Type | Warning | Error |
+|------|---------|-------|
+| Initial bundle | 500kB | 1MB |
+| Component style | 4kB | 8kB |
+
+### Prettier Configuration
+```json
+{
+  "printWidth": 100,
+  "singleQuote": true,
+  "overrides": [{ "files": "*.html", "options": { "parser": "angular" } }]
+}
+```
+
 ## Required Dependencies
 
 **Angular 21** - This project uses Angular 21 with standalone components. No NgModules.
