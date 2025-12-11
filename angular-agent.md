@@ -70,9 +70,10 @@ src/app/
 
 ## Styling
 
-**PrimeNG Design System:** Use PrimeNG's built-in styling and theming for shared styles. This ensures consistency across the application.
+1. **Use PrimeNG component** if available
+2. **If not available:** Use any approach, but keep styles in component scope (`<name>.css`) so it can be changed later
 
-**Tailwind CSS (Optional):** Ask user before installing. Tailwind is allowed for customization and layout utilities, but prefer PrimeNG components and design tokens for shared UI patterns.
+**Tailwind CSS (Optional):** Ask user before installing.
 
 ## Conventions
 
