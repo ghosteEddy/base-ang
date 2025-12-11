@@ -1,0 +1,11 @@
+<div class="p-4">
+  <h1 class="text-2xl font-bold mb-6">Component Showcase</h1>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (component of components; track component.name) {
+      <p-card [header]="component.name">
+        <p class="mb-2">{{ component.description }}</p>
+        <code class="text-sm bg-gray-100 px-2 py-1 rounded">{{ component.module }}</code>
+      </p-card>
+    }
+  </div>
+</div>
