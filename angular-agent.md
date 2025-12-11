@@ -33,9 +33,7 @@ src/app/
 ├── components/       # @components/* - Shared/reusable UI components
 ├── services/         # @services/* - Application services
 ├── features/         # @features/* - Feature modules (routed pages)
-│   ├── demo/
-│   └── showcase/
-├── app.ts            # Root component
+├── app.ts            # Root component (navbar + router-outlet)
 ├── app.routes.ts     # Route definitions
 └── app.config.ts     # App providers
 ```
@@ -46,33 +44,41 @@ src/app/
 - `@services/*` → `src/app/services/*`
 - `@features/*` → `src/app/features/*`
 
+## Organization Guidelines
+
+**Where to put code:**
+
+| Type | Location | Alias | Description |
+|------|----------|-------|-------------|
+| Feature pages | `features/<name>/` | `@features/*` | Routed pages, non-shared, feature-specific |
+| Shared components | `components/<name>/` | `@components/*` | Reusable across features (navbar, buttons, etc.) |
+| Services | `services/` | `@services/*` | Application-wide services |
+
+**Features (`@features/*`):**
+- Each feature is a routed page with its own directory
+- Contains feature-specific components, not shared elsewhere
+- Lazy loaded via routes
+- Example: `features/demo/`, `features/showcase/`
+
+**Components (`@components/*`):**
+- Shared UI components used across multiple features
+- Example: `components/navbar/`
+
+**Services (`@services/*`):**
+- Application-wide services
+- Example: `MockHttpService` for API mocking
+
 ## Conventions
 
-**Components:**
 - Standalone components only (no NgModules)
-- Shared components in `src/app/components/<name>/`
-- Feature pages in `src/app/features/<feature-name>/`
 - Each component: `<name>.ts`, `<name>.html`, `<name>.css`
 - Use `inject()` for dependency injection
 - Use signals (`signal()`, `computed()`) for reactive state
-
-**Services:**
-- Location: `src/app/services/`
-- Use `MockHttpService` for API mocking during development
-
-**Routing:**
-- Always lazy load page components
-- App layout: navbar + router-outlet
-
-**Styling:**
+- Always lazy load feature routes
 - Tailwind CSS for utility classes
-- Component styles in `<component>.css`
-
-**Testing:**
-- Vitest with `@angular/core/testing`
-- Test files alongside components: `<name>.spec.ts`
+- Vitest for testing, files alongside components: `<name>.spec.ts`
 
 **Naming:**
-- Components: PascalCase (e.g., `TestPage`)
-- Folders: kebab-case (e.g., `test-page/`)
+- Components: PascalCase (e.g., `Demo`, `Showcase`)
+- Folders: kebab-case (e.g., `demo/`, `showcase/`)
 - Services: `<name>.service.ts`
