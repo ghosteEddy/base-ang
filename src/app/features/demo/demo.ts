@@ -4,13 +4,13 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService } from 'primeng/api';
 
 @Component({
-  selector: 'app-test-page',
-  templateUrl: './test-page.html',
-  styleUrl: './test-page.css',
+  selector: 'app-demo',
+  templateUrl: './demo.html',
+  styleUrl: './demo.css',
   imports: [ConfirmDialogModule],
   providers: [ConfirmationService]
 })
-export class TestPage {
+export class Demo {
   confirmService = inject(ConfirmationService)
   service = new MockHttpService()
   counter = 0

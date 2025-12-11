@@ -19,25 +19,14 @@ export class Navbar implements OnInit {
         routerLink: '/'
       },
       {
-        label: 'Features',
-        icon: 'pi pi-star',
-        items: [
-          {
-            label: 'Dashboard',
-            icon: 'pi pi-chart-bar',
-            routerLink: '/dashboard'
-          },
-          {
-            label: 'Settings',
-            icon: 'pi pi-cog',
-            routerLink: '/settings'
-          }
-        ]
+        label: 'Demo',
+        icon: 'pi pi-flask',
+        routerLink: '/demo'
       },
       {
-        label: 'Test',
-        icon: 'pi pi-flask',
-        routerLink: '/test'
+        label: 'Showcase',
+        icon: 'pi pi-th-large',
+        routerLink: '/showcase'
       }
     ];
   }

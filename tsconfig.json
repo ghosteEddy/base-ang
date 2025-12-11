@@ -18,7 +18,8 @@
     "paths": {
       "@app/*": ["src/app/*"],
       "@components/*": ["src/app/components/*"],
-      "@services/*": ["src/app/services/*"]
+      "@services/*": ["src/app/services/*"],
+      "@features/*": ["src/app/features/*"]
     }
   },
   "angularCompilerOptions": {
