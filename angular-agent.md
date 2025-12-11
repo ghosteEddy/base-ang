@@ -2,6 +2,50 @@
 
 This document defines conventions for AI agents working on this Angular 21 project.
 
+## Workflow
+
+### Task Tracking
+**IMPORTANT:** Maintain `TODO.md` throughout development:
+- Record all tasks before starting work
+- Update progress as you complete items
+- Clear finished items before committing
+
+### Development Steps
+
+#### 1. Review Requirements
+- Read design documents and requirements before development
+- Check `CLAUDE.md` for requirement/design folder locations
+
+#### 2. Clarify Unknowns
+- Ask user to clarify anything unclear before proceeding
+
+#### 3. Develop Components
+- Build the component/page according to requirements
+- Do not create tests unless explicitly requested
+
+#### 4. Mock Integration
+- Implement functionality using `MockHttpService` or stub data
+- This allows UI/UX verification without backend dependency
+
+#### 5. User Verification
+- Let user verify and confirm feature functionality
+- Address feedback before proceeding
+
+#### 6. Document Pending Work
+- List remaining tasks and API integration needs in `TODO.md`
+- Group tasks by feature:
+```
+Inventory feature:
+ - Create service
+ - Integrate API
+ - Create unit conversion utils
+```
+
+#### 7. API Integration
+- Integrate real API services when backend is ready
+- Remove completed items from `TODO.md`
+- Re-verify functionality after integration
+
 ## Required Dependencies
 
 **PrimeNG** - Primary UI component library. Always use PrimeNG components for UI elements. If you cannot find an appropriate PrimeNG component, ask the user before proceeding.
@@ -25,6 +69,8 @@ export const appConfig: ApplicationConfig = {
     ]
 };
 ```
+
+**TailwindCSS** - Let the user choose before installingo TailwindCSS
 
 ## Project Structure
 
