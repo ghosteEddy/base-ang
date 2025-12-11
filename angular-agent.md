@@ -48,67 +48,65 @@ Inventory feature:
 
 ## Project Configuration
 
-### Core Setup
-- **Angular Version:** 21.0.0
-- **Package Manager:** npm 10.9.2
-- **Build System:** `@angular/build:application`
-- **Test Runner:** Vitest 4.x with `@angular/build:unit-test`
-- **Target:** ES2022
+### Angular 21 Standalone Architecture
+This project uses **standalone components only** - no NgModules.
 
-### Bootstrap
-The app uses standalone bootstrap (no NgModules):
+**Bootstrap:**
 ```typescript
 // src/main.ts
 bootstrapApplication(App, appConfig)
 ```
 
-### App Providers (`src/app/app.config.ts`)
+**App providers are configured in `app.config.ts`:**
 ```typescript
-providers: [
-  providePrimeNG({ theme: { preset: AuraBlue } }),
-  provideBrowserGlobalErrorListeners(),
-  provideRouter(routes)
-]
+export const appConfig: ApplicationConfig = {
+  providers: [
+    providePrimeNG({ theme: { preset: AuraBlue } }),
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes)
+  ]
+};
 ```
 
-### TypeScript Configuration
-**Strict mode enabled with:**
+### Component File Structure
+Each component must have **separate files** (no inline templates or styles):
+
+```
+components/navbar/
+├── navbar.ts        # Component class
+├── navbar.html      # Template (separate file)
+└── navbar.css       # Styles (separate file)
+```
+
+**Component decorator pattern:**
+```typescript
+@Component({
+  selector: 'app-navbar',
+  templateUrl: './navbar.html',
+  styleUrl: './navbar.css',
+  standalone: true,
+  imports: [RouterLink, CommonModule]  // Import dependencies directly
+})
+export class Navbar { }
+```
+
+### Key Angular Conventions
+| Convention | Requirement |
+|------------|-------------|
+| Components | Always standalone (`standalone: true`) |
+| Templates | Separate `.html` file (`templateUrl`) |
+| Styles | Separate `.css` file (`styleUrl`) |
+| Modules | None - use `imports` array in component |
+| DI | Use `inject()` function |
+| State | Use signals (`signal()`, `computed()`) |
+| Routes | Lazy load features |
+
+### TypeScript Strict Mode
+All strict checks enabled:
 - `strict: true`
-- `noImplicitOverride: true`
-- `noPropertyAccessFromIndexSignature: true`
-- `noImplicitReturns: true`
-- `noFallthroughCasesInSwitch: true`
-- `isolatedModules: true`
-
-**Angular compiler options:**
 - `strictTemplates: true`
-- `strictInjectionParameters: true`
-- `strictInputAccessModifiers: true`
-
-### Path Aliases (tsconfig.json)
-```json
-{
-  "@app/*": ["src/app/*"],
-  "@components/*": ["src/app/components/*"],
-  "@services/*": ["src/app/services/*"],
-  "@features/*": ["src/app/features/*"]
-}
-```
-
-### Build Budgets
-| Type | Warning | Error |
-|------|---------|-------|
-| Initial bundle | 500kB | 1MB |
-| Component style | 4kB | 8kB |
-
-### Prettier Configuration
-```json
-{
-  "printWidth": 100,
-  "singleQuote": true,
-  "overrides": [{ "files": "*.html", "options": { "parser": "angular" } }]
-}
-```
+- `noImplicitOverride: true`
+- `noImplicitReturns: true`
 
 ## Required Dependencies
 
