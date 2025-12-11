@@ -68,6 +68,12 @@ src/app/
 - Application-wide services
 - Example: `MockHttpService` for API mocking
 
+## Styling
+
+**PrimeNG Design System:** Use PrimeNG's built-in styling and theming for shared styles. This ensures consistency across the application.
+
+**Tailwind CSS (Optional):** Ask user before installing. Tailwind is allowed for customization and layout utilities, but prefer PrimeNG components and design tokens for shared UI patterns.
+
 ## Conventions
 
 - Standalone components only (no NgModules)
@@ -75,7 +81,6 @@ src/app/
 - Use `inject()` for dependency injection
 - Use signals (`signal()`, `computed()`) for reactive state
 - Always lazy load feature routes
-- Tailwind CSS for utility classes
 - Vitest for testing, files alongside components: `<name>.spec.ts`
 
 **Naming:**
