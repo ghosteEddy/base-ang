@@ -33,7 +33,7 @@ This is an Angular 21 standalone application (no NgModules).
 **TypeScript:**
 - Strict mode enabled with additional checks (`noImplicitOverride`, `noPropertyAccessFromIndexSignature`, `noImplicitReturns`)
 - Angular strict templates enabled
-- Path aliases: `@app/*`, `@components/*`, `@services/*`
+- Path aliases: `@app/*`, `@components/*`, `@services/*`, `@features/*`
 
 ## Agent Specification
 

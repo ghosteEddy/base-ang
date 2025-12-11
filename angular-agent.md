@@ -30,9 +30,11 @@ export const appConfig: ApplicationConfig = {
 
 ```
 src/app/
-├── components/       # @components/*
-├── services/         # @services/*
-├── <page-name>/      # Page components (routed)
+├── components/       # @components/* - Shared/reusable UI components
+├── services/         # @services/* - Application services
+├── features/         # @features/* - Feature modules (routed pages)
+│   ├── demo/
+│   └── showcase/
 ├── app.ts            # Root component
 ├── app.routes.ts     # Route definitions
 └── app.config.ts     # App providers
@@ -42,13 +44,14 @@ src/app/
 - `@app/*` → `src/app/*`
 - `@components/*` → `src/app/components/*`
 - `@services/*` → `src/app/services/*`
+- `@features/*` → `src/app/features/*`
 
 ## Conventions
 
 **Components:**
 - Standalone components only (no NgModules)
-- Reusable components in `src/app/components/<name>/`
-- Page components in `src/app/<page-name>/`
+- Shared components in `src/app/components/<name>/`
+- Feature pages in `src/app/features/<feature-name>/`
 - Each component: `<name>.ts`, `<name>.html`, `<name>.css`
 - Use `inject()` for dependency injection
 - Use signals (`signal()`, `computed()`) for reactive state
