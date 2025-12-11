@@ -70,7 +70,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-**TailwindCSS** - Let the user choose before installingo TailwindCSS
+**TailwindCSS** - Let the user choose before installing TailwindCSS
 
 ## Project Structure
 
