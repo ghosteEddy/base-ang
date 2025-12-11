@@ -1,0 +1,7 @@
+:host {
+  display: inline-block;
+}
+
+:host ::ng-deep .language-select {
+  min-width: 120px;
+}

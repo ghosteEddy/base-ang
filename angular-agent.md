@@ -134,6 +134,16 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+**ngx-translate** - Runtime internationalization library (v17+).
+```bash
+npm install @ngx-translate/core @ngx-translate/http-loader
+```
+Configured in `app.config.ts` with:
+```typescript
+provideTranslateService({ defaultLanguage: 'en' }),
+provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' })
+```
+
 **TailwindCSS** - Let the user choose before installing TailwindCSS
 
 ## Project Structure
@@ -184,6 +194,80 @@ src/app/
 2. **If not available:** Use any approach, but keep styles in component scope (`<name>.css`) so it can be changed later
 
 **Tailwind CSS (Optional):** Ask user before installing.
+
+## Internationalization (i18n)
+
+This project uses **ngx-translate** for runtime language switching.
+
+### Translation Files
+Located in `public/i18n/`:
+```
+public/i18n/
+├── en.json    # English (default)
+└── th.json    # Thai
+```
+
+### Using Translations in Components
+
+**1. Import TranslatePipe:**
+```typescript
+import { TranslatePipe } from '@ngx-translate/core';
+
+@Component({
+  // ...
+  imports: [TranslatePipe]
+})
+```
+
+**2. Use in templates:**
+```html
+<!-- Simple key -->
+<span>{{ 'common.save' | translate }}</span>
+
+<!-- With parameters -->
+<span>{{ 'messages.welcome' | translate: { name: userName } }}</span>
+```
+
+### Translation Key Structure
+Use nested JSON with feature/section grouping:
+```json
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "feature_name": {
+    "title": "Feature Title"
+  }
+}
+```
+
+### Language Service
+Use `LanguageService` for programmatic language control:
+```typescript
+import { LanguageService } from '@services/language.service';
+
+class MyComponent {
+  private langService = inject(LanguageService);
+
+  switchToThai() {
+    this.langService.setLanguage('th');
+  }
+}
+```
+
+### Language Switcher Component
+Use the shared `LanguageSwitcher` component:
+```typescript
+import { LanguageSwitcher } from '@components/language-switcher/language-switcher';
+```
+
+### Adding New Languages
+1. Create `public/i18n/<code>.json`
+2. Add language option in `LanguageService.languages` array
 
 ## Conventions
 

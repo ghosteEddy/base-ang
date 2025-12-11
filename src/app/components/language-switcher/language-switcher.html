@@ -1,0 +1,13 @@
+<p-select
+  [(ngModel)]="selectedLanguage"
+  [options]="languages"
+  optionLabel="label"
+  placeholder="Language"
+  styleClass="language-select">
+  <ng-template pTemplate="selectedItem" let-selected>
+    <span>{{ selected.flag }} {{ selected.label }}</span>
+  </ng-template>
+  <ng-template pTemplate="item" let-option>
+    <span>{{ option.flag }} {{ option.label }}</span>
+  </ng-template>
+</p-select>
