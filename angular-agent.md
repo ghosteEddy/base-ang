@@ -48,6 +48,8 @@ Inventory feature:
 
 ## Required Dependencies
 
+**Angular 21** - This project uses Angular 21 with standalone components. No NgModules.
+
 **PrimeNG** - Primary UI component library. Always use PrimeNG components for UI elements. If you cannot find an appropriate PrimeNG component, ask the user before proceeding.
 
 ```bash
