@@ -1,0 +1,34 @@
+.card {
+  background: var(--p-surface-0);
+  border: 1px solid var(--p-surface-200);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+.card-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--p-surface-900);
+}
+
+.card-subtitle {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.875rem;
+  color: var(--p-surface-500);
+}
+
+.card-body {
+  color: var(--p-surface-700);
+}

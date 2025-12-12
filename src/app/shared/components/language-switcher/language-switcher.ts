@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { SelectModule } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
-import { LanguageService, Language, LanguageOption } from '@services/language.service';
+import { LanguageService, Language, LanguageOption } from '@shared/services/language.service';
 
 @Component({
   selector: 'app-language-switcher',

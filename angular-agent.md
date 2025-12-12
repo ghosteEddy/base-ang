@@ -150,8 +150,10 @@ provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' })
 
 ```
 src/app/
-├── components/       # @components/* - Shared/reusable UI components
-├── services/         # @services/* - Application services
+├── shared/           # @shared/* - Shared resources across features
+│   ├── components/   # Generic reusable UI components (card, avatar)
+│   ├── services/     # Application-wide services
+│   └── utils/        # Utility functions and helpers
 ├── features/         # @features/* - Feature modules (routed pages)
 ├── app.ts            # Root component (navbar + router-outlet)
 ├── app.routes.ts     # Route definitions
@@ -160,38 +162,101 @@ src/app/
 
 **Path Aliases:** Always use aliases for imports:
 - `@app/*` → `src/app/*`
-- `@components/*` → `src/app/components/*`
-- `@services/*` → `src/app/services/*`
+- `@shared/*` → `src/app/shared/*`
 - `@features/*` → `src/app/features/*`
 
 ## Organization Guidelines
+
+Organize code by **business/feature domain**, not by technical type.
 
 **Where to put code:**
 
 | Type | Location | Alias | Description |
 |------|----------|-------|-------------|
-| Feature pages | `features/<name>/` | `@features/*` | Routed pages, non-shared, feature-specific |
-| Shared components | `components/<name>/` | `@components/*` | Reusable across features (navbar, buttons, etc.) |
-| Services | `services/` | `@services/*` | Application-wide services |
+| Feature domains | `features/<domain>/` | `@features/*` | All code for a business domain |
+| Shared resources | `shared/` | `@shared/*` | Generic components, services, utils |
 
 **Features (`@features/*`):**
-- Each feature is a routed page with its own directory
-- Contains feature-specific components, not shared elsewhere
+- Organized by business domain (inventory, orders, users, etc.)
+- Each feature contains its own pages and components
+- Feature-specific components stay inside the feature
 - Lazy loaded via routes
-- Example: `features/demo/`, `features/showcase/`
 
-**Components (`@components/*`):**
-- Shared UI components used across multiple features
-- Example: `components/navbar/`
+**Feature internal structure:**
+```
+features/<domain>/
+├── pages/              # Routed page components
+│   ├── <name>-list/
+│   └── <name>-detail/
+├── components/         # Feature-specific components (optional)
+│   └── <name>-card/
+├── services/           # Feature-specific services (optional)
+└── <domain>.routes.ts  # Feature routes
+```
 
-**Services (`@services/*`):**
-- Application-wide services
-- Example: `MockHttpService` for API mocking
+**Shared (`@shared/*`):**
+```
+shared/
+├── components/         # Generic reusable UI (card, avatar, empty-state)
+├── services/           # Application-wide services
+└── utils/              # Utility functions and helpers
+```
+
+- Components: Only generic, reusable components not tied to any feature
+- Services: Application-wide services only
+- Utils: Helper functions, constants, types shared across features
+- If something is only used in one feature, it belongs in that feature
+
+## Component Selection
+
+**Utility/structural components** - Use PrimeNG if available:
+- Navigation: `Menubar`, `Menu`, `Breadcrumb`, `TabMenu`
+- Layout: `Card`, `Panel`, `Divider`, `Splitter`
+- Overlays: `Dialog`, `Sidebar`, `Tooltip`
+- Data: `Table`, `DataView`, `Paginator`
+- Forms: `InputText`, `Dropdown`, `Calendar`, `Checkbox`
+- Buttons: `Button`, `SplitButton`, `SpeedDial`
+
+**Custom shared components** - Create in `@shared/components/*` for reusable, non-feature-specific:
+- Generic UI: `card`, `avatar`, `badge`, `status-indicator`
+- Layout helpers: `page-header`, `empty-state`
+- Common patterns used across multiple features
+
+**Feature-specific components** - Keep inside the feature domain:
+- Components related to a specific business domain stay in that feature
+- Organize by business domain, not by technical type
+
+**Example:**
+```
+shared/
+├── components/                # Shared, non-feature-specific only
+│   ├── card/
+│   ├── avatar/
+│   └── empty-state/
+├── services/
+│   └── language.service.ts
+└── utils/
+
+features/
+├── inventory/                 # Feature domain
+│   ├── pages/
+│   │   ├── inventory-list/
+│   │   └── inventory-detail/
+│   ├── components/            # Feature-specific components
+│   │   ├── stock-badge/
+│   │   └── inventory-card/
+│   └── inventory.routes.ts
+└── orders/                    # Another feature domain
+    ├── pages/
+    │   └── order-list/
+    └── components/
+        └── order-status/
+```
 
 ## Styling
 
-1. **Use PrimeNG component** if available
-2. **If not available:** Use any approach, but keep styles in component scope (`<name>.css`) so it can be changed later
+1. **For utility components:** Use PrimeNG component styling
+2. **For custom display components:** Keep styles in component scope (`<name>.css`)
 
 **Tailwind CSS (Optional):** Ask user before installing.
 
@@ -248,7 +313,7 @@ Use nested JSON with feature/section grouping:
 ### Language Service
 Use `LanguageService` for programmatic language control:
 ```typescript
-import { LanguageService } from '@services/language.service';
+import { LanguageService } from '@shared/services/language.service';
 
 class MyComponent {
   private langService = inject(LanguageService);
@@ -262,12 +327,59 @@ class MyComponent {
 ### Language Switcher Component
 Use the shared `LanguageSwitcher` component:
 ```typescript
-import { LanguageSwitcher } from '@components/language-switcher/language-switcher';
+import { LanguageSwitcher } from '@shared/components/language-switcher/language-switcher';
 ```
 
 ### Adding New Languages
 1. Create `public/i18n/<code>.json`
 2. Add language option in `LanguageService.languages` array
+
+## Forms
+
+Use **Reactive Forms** with `FormControl` and PrimeNG input components.
+
+**Setup:**
+```typescript
+import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
+import { InputText } from 'primeng/inputtext';
+
+@Component({
+  // ...
+  imports: [ReactiveFormsModule, InputText]
+})
+```
+
+**Template pattern:**
+```html
+<input pInputText [formControl]="nameControl" placeholder="Enter name" />
+
+<!-- Or within a FormGroup -->
+<form [formGroup]="form">
+  <input pInputText formControlName="name" />
+  <input pInputText formControlName="email" />
+</form>
+```
+
+**Component class:**
+```typescript
+export class MyForm {
+  nameControl = new FormControl('');
+
+  // Or grouped controls
+  form = new FormGroup({
+    name: new FormControl(''),
+    email: new FormControl('')
+  });
+}
+```
+
+**Validation display:**
+```html
+<input pInputText [formControl]="emailControl" [class.ng-invalid]="emailControl.invalid && emailControl.touched" />
+@if (emailControl.invalid && emailControl.touched) {
+  <small class="p-error">Email is required</small>
+}
+```
 
 ## Conventions
 

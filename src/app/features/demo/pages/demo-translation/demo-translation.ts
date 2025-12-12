@@ -2,8 +2,8 @@ import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { LanguageSwitcher } from '@components/language-switcher/language-switcher';
-import { LanguageService } from '@services/language.service';
+import { LanguageSwitcher } from '@shared/components/language-switcher/language-switcher';
+import { LanguageService } from '@shared/services/language.service';
 
 @Component({
   selector: 'app-demo-translation',

@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { MockHttpService } from '@services/mock-http.service';
+import { MockHttpService } from '@shared/services/mock-http.service';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService } from 'primeng/api';
 
@@ -25,6 +25,6 @@ export class Demo {
 
       accept: (x: string) => { console.log(x, '213') }
     })
-    this.service.mockWithDelay<{}>({}, 2000).subscribe(r => { this.counter = this.counter + 1; this.signalCounter.update(v => v + 1); })
+    this.service.mockWithDelay<{}>({}, 2000).subscribe(() => { this.counter = this.counter + 1; this.signalCounter.update(v => v + 1); })
   }
 }

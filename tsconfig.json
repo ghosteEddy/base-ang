@@ -17,8 +17,7 @@
     "baseUrl": ".",
     "paths": {
       "@app/*": ["src/app/*"],
-      "@components/*": ["src/app/components/*"],
-      "@services/*": ["src/app/services/*"],
+      "@shared/*": ["src/app/shared/*"],
       "@features/*": ["src/app/features/*"]
     }
   },
