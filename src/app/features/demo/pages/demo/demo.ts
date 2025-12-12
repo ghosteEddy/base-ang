@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { MockHttpService } from '@shared/services/mock-http.service';
+import { MockHttpService } from '@libs/services/mock-http.service';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService } from 'primeng/api';
 

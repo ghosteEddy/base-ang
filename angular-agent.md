@@ -150,7 +150,11 @@ provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' })
 
 ```
 src/app/
-├── shared/           # @shared/* - Shared resources across features
+├── libs/             # @libs/* - Reusable code from master repo/external
+│   ├── components/   # Reusable components from master repo
+│   ├── services/     # Reusable services from master repo
+│   └── utils/        # Reusable utilities from master repo
+├── shared/           # @shared/* - Project-specific shared resources
 │   ├── components/   # Generic reusable UI components (card, avatar)
 │   ├── services/     # Application-wide services
 │   └── utils/        # Utility functions and helpers
@@ -162,6 +166,7 @@ src/app/
 
 **Path Aliases:** Always use aliases for imports:
 - `@app/*` → `src/app/*`
+- `@libs/*` → `src/app/libs/*`
 - `@shared/*` → `src/app/shared/*`
 - `@features/*` → `src/app/features/*`
 
@@ -174,7 +179,8 @@ Organize code by **business/feature domain**, not by technical type.
 | Type | Location | Alias | Description |
 |------|----------|-------|-------------|
 | Feature domains | `features/<domain>/` | `@features/*` | All code for a business domain |
-| Shared resources | `shared/` | `@shared/*` | Generic components, services, utils |
+| Libs (external) | `libs/` | `@libs/*` | Code copied from master repo or external sources |
+| Shared (project) | `shared/` | `@shared/*` | Project-specific shared resources |
 
 **Features (`@features/*`):**
 - Organized by business domain (inventory, orders, users, etc.)
@@ -194,6 +200,18 @@ features/<domain>/
 └── <domain>.routes.ts  # Feature routes
 ```
 
+**Libs (`@libs/*`):**
+```
+libs/
+├── components/         # Components from master repo
+├── services/           # Services from master repo (e.g., MockHttpService)
+└── utils/              # Utilities from master repo
+```
+
+- Code copied from master repository or external projects
+- Should not be modified directly in this project
+- Updates come from the source repository
+
 **Shared (`@shared/*`):**
 ```
 shared/
@@ -203,7 +221,7 @@ shared/
 ```
 
 - Components: Only generic, reusable components not tied to any feature
-- Services: Application-wide services only
+- Services: Application-wide services created for this project
 - Utils: Helper functions, constants, types shared across features
 - If something is only used in one feature, it belongs in that feature
 
