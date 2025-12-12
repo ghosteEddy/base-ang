@@ -205,12 +205,45 @@ features/<domain>/
 libs/
 ├── components/         # Components from master repo
 ├── services/           # Services from master repo (e.g., MockHttpService)
-└── utils/              # Utilities from master repo
+├── utils/              # Utilities from master repo
+└── README.md           # REQUIRED: Document sources and versions
 ```
 
 - Code copied from master repository or external projects
 - Should not be modified directly in this project
 - Updates come from the source repository
+
+**IMPORTANT:** Always maintain `libs/README.md` with:
+```markdown
+# Libs Directory
+
+This directory contains reusable code copied from external sources (master repo, other projects).
+
+## Guidelines
+
+1. **Do not modify directly** - Changes should be made in the source repository first
+2. **Document the source** - Note where each file/folder originated
+3. **Track versions** - Record when code was last synced
+
+## Contents
+
+| Path | Source | Last Synced |
+|------|--------|-------------|
+| `services/mock-http.service.ts` | Master repo | 2024-12 |
+
+## Syncing Updates
+
+When updating from source:
+1. Copy the updated files
+2. Update the table above with sync date
+3. Test the application
+4. Commit with message: `chore(libs): sync <name> from master repo`
+```
+
+When adding new files to `libs/`:
+1. Copy the file from source
+2. Update `libs/README.md` tracking table
+3. Use `@libs/*` import alias
 
 **Shared (`@shared/*`):**
 ```
