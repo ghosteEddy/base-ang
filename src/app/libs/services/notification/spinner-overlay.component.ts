@@ -5,12 +5,11 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
     selector: 'app-spinner-overlay',
     standalone: true,
     imports: [ProgressSpinnerModule],
+    styleUrl: './spinner-overlay.component.css',
     template: `
     <div class="spinner-overlay">
       <div class="spinner-container">
-        <div class="spinner">
         <p-progress-spinner ariaLabel="loading" />
-        </div>
       </div>
     </div>
   `
