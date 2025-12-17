@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
-import { MockHttpService } from '@libs/services/mock-http.service';
+import { MockHttpService } from '@app/libs/base-api/mock-http.service';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService } from 'primeng/api';
 import { Button } from "primeng/button";
-import { ExampleHttpService } from '@app/libs/services/example-http.service';
-import { NotificationService } from '@app/libs/services/notification/notification.service';
+import { ExampleHttpService } from '@app/libs/base-api/example-http.service';
+import { NotificationService } from '@app/libs/notification/notification.service';
 
 @Component({
   selector: 'app-demo',
