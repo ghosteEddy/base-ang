@@ -4,6 +4,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ConfirmationService } from 'primeng/api';
 import { Button } from "primeng/button";
 import { ExampleHttpService } from '@app/libs/services/example-http.service';
+import { NotificationService } from '@app/libs/services/notification/notification.service';
 
 @Component({
   selector: 'app-demo',
@@ -15,6 +16,8 @@ import { ExampleHttpService } from '@app/libs/services/example-http.service';
 export class Demo {
   exampleService = inject(ExampleHttpService)
   confirmService = inject(ConfirmationService)
+  notificationService = inject(NotificationService)
+  mockService = inject(MockHttpService)
   service = new MockHttpService()
   counter = 0
   signalCounter = signal(0)
@@ -31,11 +34,22 @@ export class Demo {
     this.service.mockWithDelay<{}>({}, 2000).subscribe(() => { this.counter = this.counter + 1; this.signalCounter.update(v => v + 1); })
   }
 
-  healthCheck(){
+  healthCheck() {
     console.log('Health Checking')
     this.exampleService.healthcheck().subscribe({
       next: (res) => {
-        console.log('Done with status: ',res.status)
+        console.log('Done with status: ', res)
+      }
+    })
+  }
+
+  testSpinner() {
+    console.log('Spinner')
+    this.notificationService.showLoading()
+    this.mockService.mockWithDelay({},1500).subscribe({
+      next: (res) => {
+        console.log('Done with status: ', res)
+        this.notificationService.hideLoading()
       }
     })
   }

@@ -6,5 +6,8 @@
   </button>
   <div>Count : {{ counter }}</div>
   <div>SignalCount : {{ signalCounter() }}</div>
-  <p-button (onClick)="healthCheck()"> Call Health</p-button>
+  <div class="flex flex-col gap-4">
+    <p-button (onClick)="healthCheck()"> Call Health</p-button>
+    <p-button (onClick)="testSpinner()"> Test Spinner</p-button>
+  </div>
 </div>
