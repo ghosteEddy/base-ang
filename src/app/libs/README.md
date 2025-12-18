@@ -1,6 +1,23 @@
 # Libs Directory
 
-This directory contains reusable code copied from external sources (master repo, other projects).
+**Version:** 0.1.0  
+**Date:** December 18, 2025
+
+## Summary
+
+This folder contains curated, reusable libraries and utilities shared across projects. It is intended to provide building blocks (auth, API abstractions, interceptors, UI components, notification utilities, and helpers) that can be reused or adapted by downstream applications.
+
+- `auth/` — authentication utilities, providers, and base auth class
+- `base-api/` — base HTTP abstractions and example HTTP services
+- `interceptors/` — HTTP interceptors (functional or class-based)
+- `notification/` — spinner overlay and notification helpers
+- `services/` — shared services
+- `components/` — shared UI components
+- `utils/` — utility helpers and small helpers
+
+## Changelog
+
+- **0.1.0 (2025-12-18)** — Initial summary and versioning for libs
 
 ## Purpose
 
